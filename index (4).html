@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05070a">
+<title>رحلة المجد الغامضة</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+
+  <!-- atmosphere overlays -->
+  <div id="vignette"></div>
+  <div id="grain"></div>
+  <div id="flash"></div>
+  <div id="fade"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <div id="chapterBox">
+        <div id="chapterTitle"></div>
+        <div id="objective"></div>
+        <div id="stepHint"></div>
+      </div>
+      <div id="topbtns">
+        <button class="iconbtn" id="btnJournal" title="سجل الرحلة">سجل</button>
+        <button class="iconbtn" id="btnRules" title="قواعد الطائفة">قواعد</button>
+        <button class="iconbtn" id="btnSound" title="الصوت">صوت</button>
+        <button class="iconbtn" id="btnPause" title="إيقاف">إيقاف</button>
+      </div>
+    </div>
+
+    <div id="clockBox" class="hidden"><span id="clock"></span></div>
+    <div id="crosshair"></div>
+    <div id="prompt" class="hidden"><span id="promptKey">E</span><span id="promptText"></span></div>
+    <div id="progressRing" class="hidden"><div id="ringFill"></div></div>
+
+    <div id="subtitle" class="hidden">
+      <div id="subSpeaker"></div>
+      <div id="subText"></div>
+    </div>
+
+    <div id="dialogue" class="hidden">
+      <div id="dlgSpeaker"></div>
+      <div id="dlgText"></div>
+      <div id="dlgChoices" class="hidden"></div>
+      <div id="dlgNext">اضغط E / دوس للمتابعة</div>
+    </div>
+
+    <div id="toast" class="hidden"></div>
+
+    <!-- mobile -->
+    <div id="mobile" class="hidden">
+      <div id="joyBase"><div id="joyKnob"></div></div>
+      <div id="mbtns">
+        <button id="btnInteract" class="round">تفاعل</button>
+        <button id="btnRun" class="round small">جري</button>
+        <button id="btnSpeak" class="round small">كلّم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- panels -->
+  <div id="journalPanel" class="panel hidden">
+    <h2>سجل الرحلة</h2>
+    <div id="journalList"></div>
+    <button class="closebtn" data-close="journalPanel">إغلاق</button>
+  </div>
+
+  <div id="rulesPanel" class="panel hidden">
+    <h2>قواعد الطائفة</h2>
+    <ol id="rulesList"></ol>
+    <p class="note">القواعد مش للزينة. كل قاعدة بتتكسر، الغابة بتسمع.</p>
+    <button class="closebtn" data-close="rulesPanel">إغلاق</button>
+  </div>
+
+  <div id="pausePanel" class="panel hidden">
+    <h2>وقفة</h2>
+    <div class="row"><label>حساسية الماوس</label><input id="sens" type="range" min="0.3" max="2.2" step="0.1" value="1"></div>
+    <div class="row"><label>مستوى الصوت</label><input id="vol" type="range" min="0" max="1" step="0.05" value="0.9"></div>
+    <p class="note" id="ctrlNote">WASD للحركة، الماوس للبص، E للتفاعل، Shift للجري، J للسجل، T للكلام.</p>
+    <button id="btnResume">كمّل</button>
+    <button class="closebtn" id="btnRestart">من الأول</button>
+  </div>
+
+  <!-- boot / start -->
+  <div id="boot">
+    <div class="bootInner">
+      <div class="series">رحلات المجد</div>
+      <h1>رحلة المجد الغامضة</h1>
+      <div class="sub">الحلقة الأولى: الغابة والطائفة</div>
+      <p class="blurb">
+        وصلت مخيم «أبناء الغابة» في آخر الطريق الترابي. عندهم قواعد تلاتة،
+        وطقوس كل ليلة، وسر واحد مدفون تحت الشجر.
+        <br>مهمتك مش إنك تعيش هناك... مهمتك تفهم، وتقرر.
+      </p>
+      <button id="btnStart">ابدأ الرحلة</button>
+      <div class="hint">أحسن تجربة بسماعة. اللعبة فيها ضلمة وضوء خافت وأصوات مفاجئة.</div>
+      <div class="hint small">الكمبيوتر: WASD + ماوس · الموبايل: جويستيك + سحب للبص</div>
+      <div id="loadNote">جارٍ تحضير الغابة…</div>
+    </div>
+  </div>
+
+  <div id="ending" class="hidden">
+    <div class="endingInner">
+      <h2 id="endTitle"></h2>
+      <div id="endLines"></div>
+      <div id="endStats"></div>
+      <button id="btnAgain">ارجع من الأول</button>
+    </div>
+  </div>
+
+  <div id="loadingBar" class="hidden"><div id="loadingFill"></div></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
