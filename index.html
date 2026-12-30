@@ -115,6 +115,42 @@
 
   <div id="loadingBar" class="hidden"><div id="loadingFill"></div></div>
 </div>
-<script src="game.js"></script>
+
+
+
+
+
+<script>
+(function(){
+  var A=window.__ASSETS||{}, M=window.__ASSET_MIME||{}, urls={};
+  function key(u){ u=String(u); var i=u.indexOf('assets/'); return i>=0? u.slice(i) : u.replace(/^\.\//,''); }
+  function blobUrl(k){ (window.__USED=window.__USED||[]).push(k); if(urls[k]) return urls[k]; var b64=A[k]; if(!b64) return null;
+    var bin=atob(b64), n=bin.length, arr=new Uint8Array(n);
+    for(var i=0;i<n;i++) arr[i]=bin.charCodeAt(i);
+    urls[k]=URL.createObjectURL(new Blob([arr],{type:M[k]||'application/octet-stream'})); return urls[k]; }
+  window.__assetUrl=function(u){ return blobUrl(key(u))||u; };
+  var of=window.fetch;
+  if(of) window.fetch=function(input,init){ try{
+      if(typeof input==='string'){ var k=key(input); if(A[k]) input=blobUrl(k); }
+      else if(input && input.url){ var k2=key(input.url); if(A[k2]) input=new Request(blobUrl(k2),{method:input.method,headers:input.headers,mode:'cors',credentials:'same-origin',cache:'default',redirect:'follow'}); }
+    }catch(e){} return of.call(window,input,init); };
+  var oo=XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open=function(m,u){ try{ var k=key(u); if(A[k]) u=blobUrl(k); }catch(e){} return oo.apply(this,[m,u].concat([].slice.call(arguments,2))); };
+  try{ var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    Object.defineProperty(HTMLImageElement.prototype,'src',{set:function(v){ try{ var k=key(v); if(A[k]) v=blobUrl(k);}catch(e){} d.set.call(this,v); }, get:d.get, configurable:true}); }catch(e){}
+})();
+</script>
+<script src="q1.js"></script>
+<script src="q2.js"></script>
+<script src="q3.js"></script>
+<script src="q4.js"></script>
+<script src="q5.js"></script>
+<script src="q6.js"></script>
+<script src="q7.js"></script>
+<script src="q8.js"></script>
+<script src="q9.js"></script>
+<script src="q10.js"></script>
+<script src="q11.js"></script>
+<script src="core1.js"></script>
 </body>
 </html>
